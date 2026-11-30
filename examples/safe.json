@@ -1,0 +1,1 @@
+{"mcpServers":{"filesystem":{"args":["@modelcontextprotocol/server-filesystem@2025.3.28","/home/user/projects/my-app"],"command":"npx"},"sqlite":{"args":["mcp-server-sqlite@0.6.0","--db-path","/home/user/projects/my-app/data/app.db"],"command":"uvx"}}}
