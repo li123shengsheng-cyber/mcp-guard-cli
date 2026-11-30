@@ -1,0 +1,39 @@
+{
+  "author": "li123shengsheng-cyber",
+  "bin": {
+    "mcp-guard": "./bin/mcp-guard.js"
+  },
+  "description": "Scan an MCP server config before you connect it — plain-language verdicts (SAFE / CAUTION / DO NOT CONNECT) and a safe-config checklist. The skill-guard experience, for MCP servers.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/li123shengsheng-cyber/mcp-guard-cli",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "scanner",
+    "claude-desktop",
+    "claude-code",
+    "supply-chain",
+    "secrets"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "mcp-guard-cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/li123shengsheng-cyber/mcp-guard-cli.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "version": "0.1.0"
+}
