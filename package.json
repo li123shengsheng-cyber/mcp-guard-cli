@@ -27,7 +27,10 @@
   ],
   "license": "MIT",
   "main": "src/index.js",
-  "name": "mcp-guard-cli",
+  "name": "@li123shengsheng-cyber/mcp-guard-cli",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/li123shengsheng-cyber/mcp-guard-cli.git"
