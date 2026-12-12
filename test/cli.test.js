@@ -11,7 +11,11 @@ const BIN = path.join(__dirname, '..', 'bin', 'mcp-guard.js');
 const EXAMPLES = path.join(__dirname, '..', 'examples');
 
 function run(args) {
-  return spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8' });
+  // Keep test runs out of the real Terminal 3 metering ledger.
+  return spawnSync(process.execPath, [BIN, ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, MCP_GUARD_T3N: 'off' },
+  });
 }
 
 test('CLI: safe example exits 0 with ✅ 能接 and 100/100', () => {
@@ -55,5 +59,5 @@ test('CLI: missing file / missing argument exits 2', () => {
 
 test('CLI: --help and --version exit 0', () => {
   assert.equal(run(['--help']).status, 0);
-  assert.match(run(['--version']).stdout, /mcp-guard-cli v0\.1\.0/);
+  assert.match(run(['--version']).stdout, /mcp-guard-cli v0\.2\.0/);
 });
