@@ -26,11 +26,11 @@
     "secrets"
   ],
   "license": "MIT",
+  "optionalDependencies": {
+    "@terminal3/t3n-sdk": "^5.47.1"
+  },
   "main": "src/index.js",
   "name": "@li123shengsheng-cyber/mcp-guard-cli",
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/li123shengsheng-cyber/mcp-guard-cli.git"
@@ -38,5 +38,8 @@
   "scripts": {
     "test": "node --test"
   },
-  "version": "0.1.0"
+  "version": "0.2.0",
+  "publishConfig": {
+    "access": "public"
+  }
 }

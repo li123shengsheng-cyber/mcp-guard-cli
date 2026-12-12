@@ -11,14 +11,32 @@ the time. A single bad line can hand a stranger your whole home directory, run
 config first and tells you, in plain language, what each server is allowed to
 do — before anything runs.
 
+## Try it in 2 minutes (with Terminal 3 metering)
+
+```bash
+# 1. Claim a free Terminal 3 API key (email login, shown once):
+#    https://www.terminal3.io/claim-page
+# 2. Point the tool at your key and scan a config:
+export T3N_API_KEY=<your key>
+npx @li123shengsheng-cyber/mcp-guard-cli scan examples/risky.json
+```
+
+The scan verdict prints as usual, and a privacy-preserving receipt
+(SHA-256 of the report summary only — your config and secrets never
+leave your machine) is anchored into your private Terminal 3 tenant
+storage under your own `did:t3n` identity, metered against your
+credits. No key yet? It still works — metering falls back to a local
+ledger. See the Terminal 3 integration section below, and the live
+adoption dashboard: https://mcp.edgeone.site/share/teek-pqNFmOI8QCpD2EjR
+
 ## Install
 
 Requires Node.js 18+.
 
 ```bash
-npm install -g mcp-guard-cli
+npm install -g @li123shengsheng-cyber/mcp-guard-cli
 # or run it without installing:
-npx mcp-guard-cli scan examples/risky.json
+npx @li123shengsheng-cyber/mcp-guard-cli scan examples/risky.json
 ```
 
 ## Usage
@@ -101,10 +119,48 @@ it is a reserved `example.com` address that goes nowhere, and every key is a
 fake placeholder. It exists so the scanner has something to catch, and so you
 can see what a 0/100 report looks like. Do not copy it into your own setup.
 
+## Terminal 3 integration — metered, privacy-preserving scan receipts
+
+Every scan is a metered call on the [Terminal 3](https://terminal3.io)
+network (T3N) — built for the Terminal 3 Build+Scale Agent Micro Grant.
+
+How it works:
+
+1. A scan produces a **privacy-preserving receipt**: the SHA-256 of the
+   report summary (verdict, score, per-server scores and finding counts).
+   The config itself, server names, commands and any secrets **never leave
+   your machine** — exactly the "AI can work with sensitive data without
+   exposing it" property T3N exists for. MCP configs are full of API keys;
+   they are never uploaded.
+2. With a Terminal 3 API key (`T3N_API_KEY`, claim one at
+   terminal3.io/claim-page) and the optional `@terminal3/t3n-sdk`
+   installed, the scan runs under your real **`did:t3n`** identity
+   (read back from the authenticated session) and the receipt is anchored
+   into your private T3N tenant KV map (`mcp-guard-receipts`). That
+   storage write is a metered T3N operation paid from your DID's credit
+   balance; the balance delta is recorded as the **measured** credits
+   consumed by the scan.
+3. Without a key/SDK/network, the tool degrades gracefully to a local
+   metering ledger with a stable pseudonymous actor id and an estimated
+   credit model (1 + 0.25/server + 0.1/finding). Scan results and exit
+   codes are identical either way.
+
+```bash
+mcp-guard t3n status                  # identity + ledger totals
+mcp-guard t3n dashboard [--out f]     # standalone HTML adoption dashboard
+mcp-guard scan cfg.json --no-t3n      # scan without metering
+MCP_GUARD_T3N=off mcp-guard scan …    # same, via environment
+```
+
+Ledger: `~/.mcp-guard/t3n-ledger.jsonl` (override with `MCP_GUARD_HOME`).
+The core scanner stays zero-dependency; the T3N SDK is an
+*optional* dependency, loaded dynamically only when a key is present.
+
 ## Development
 
 ```bash
-npm test        # node --test, 41 tests
+npm test        # node --test, 47 tests
 ```
 
-Zero runtime dependencies. MIT licensed.
+Zero runtime dependencies (one optional dependency: the Terminal 3 SDK).
+MIT licensed.
